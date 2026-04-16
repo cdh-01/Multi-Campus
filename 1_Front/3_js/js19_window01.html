@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #regist{
+            border: 1px solid black;
+            background-color: pink;
+            position: absolute;
+            top: 200px;
+            left: 200px;
+            display: none;
+        }        
+    </style>
+    <script>
+
+        function openWin(){
+            //팝업창
+            //url = "js19_window02.html"
+            //해당 페이지를 만들고 팝업을 띄우는 코드 작성
+            //window.open("js19_window02.html", "_blank", "width= 800px, height= 600px");
+            let url = "js19_window02.html";
+            let name = " ";
+            let prop = "width=500,height=500"
+            window.open(url,name,prop);
+        }
+        
+        function registForm(){
+            //숨겨둔 #regist를 보이게 하자!
+            document.getElementById("regist").style.display="block";
+            document.body.style.background = "gray";
+
+            //버튼 비활성화
+            let btns = document.getElementsByName("btn");
+            //btns[0].disabled = "disabled";
+            //btns[1].disabled = "disabled";
+            for(let i in btns){ //for in, 배열 처음부터 마지막까지 다 접근하여 처리하고자 할때 주로 사용
+                btns[i].disabled = "disabled";
+            }
+        }
+        function idCheck(){
+            window.open("js19_window03.html", "popup", "width=300, height=300");
+        }
+
+    </script>
+</head>
+<body>
+    <h1>window객체</h1>
+    <pre>
+        [프로퍼티]
+            -document
+            -history
+            -location
+            -screen
+            ...
+        [메소드]
+            -alert()
+            -confirm()
+            -prompoft()
+            -open()
+            -close()
+            -setInterval()
+            ...
+    </pre>
+
+    <div id="f1">
+        <h1>팝업창 만들기</h1>
+        <button onclick="openWin();" name="btn">창열기</button>
+        <div id="t1"></div>
+
+        <h1>회원가입하기</h1>
+        <button onclick="registForm();" name="btn">회원가입</button>
+
+        <!-- 회원가입 폼 -->
+        <div id="regist">
+            <form>
+                <table>
+                    <caption>회원가입</caption>
+                    <tr>
+                        <td>아이디</td>
+                        <td>
+                            <input type="text" name="id" onclick="window.alert('중복체크확인');" readonly="readonly">
+                            <input type="button" value="중복체크" onclick="idCheck();">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>패스워드</td>
+                        <td>
+                            <input type="password" name="pwd">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" align="center">
+                            <input type="button" value="확인">
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

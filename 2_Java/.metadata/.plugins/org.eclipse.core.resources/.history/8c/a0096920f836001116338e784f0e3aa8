@@ -1,0 +1,10 @@
+package com.test01;
+
+public class Variable01 {
+	/*
+	 * main method. 프로그램의 진입점, 시작점 
+	 */
+	public static void main(String[] args) {
+		
+	}
+}

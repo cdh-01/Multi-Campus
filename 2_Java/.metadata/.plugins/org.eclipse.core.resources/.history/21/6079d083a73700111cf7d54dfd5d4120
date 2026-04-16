@@ -1,0 +1,25 @@
+package com.test01;
+
+public class Variable06 {
+	public static void main(String[] args) {
+		/*
+		 * var : 지역변수타입추론(Local Variable Type Inference)
+		 * 타입이 없는게 아니다.
+		 * 컴파일러가 타입을 써준다.
+		 */
+		var no = Integer.valueOf(10);
+		System.out.println("no: " + no);
+		System.out.println("no*10 = " + (no*10));
+		
+		//var no = 10;
+		//컴파일시
+		//int no = 10;으로 처리 
+		
+		no = 30; //문제 X
+		//no = "var";   에러발생 
+		
+		//var ch; 선언만은 불가능
+		var ch = 'A';
+	}
+}
+

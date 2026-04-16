@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .outer{
+            font-size: 24px;
+        }
+        .inner{
+            width: 200px;
+            height: 200px;
+            background-color: hotpink;
+
+            font-size: 2em;
+            /* 패딩이나 마진 같은 경우에는 emm 단위로 처리될 경우 자기 자신의 폰트 사이즈 기반이다.*/
+            padding: 1rem;
+            margin: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- 상대적 길이 단위 -->
+    <!-- 
+        % : 부모 요소의 크기에 대한 상대적 비율
+        em : 부모 폰트사이즈에 따라 
+        rem : 루트 폰트사이즈에 따라, <html>태그의 폰트사이즈
+        em, rem, %
+
+        20px : 1em : 1rem => 20px:20px:20px
+        20px : 0.5em : 0.5rem => 20px:10px:10px
+    -->
+    
+    <div class="outer">
+        <div class="inner">테스트</div>
+    </div>
+</body>
+</html>

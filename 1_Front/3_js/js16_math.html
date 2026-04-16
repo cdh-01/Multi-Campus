@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math 객체</title>
+    <style>
+        div{
+            border: 2px solid red;
+            height: 300px;
+        }
+    </style>
+    <script>
+        const mathTest=function(){
+            let doc = document.getElementsByTagName("div")[0];
+
+            let num = -123;
+
+            //abs() : 절대값
+            doc.innerHTML = "절대값 : " + Math.abs(num) + "<br>";
+
+            //random() : 임의의 난수 발생, 0이상 ~ 1미만
+            doc.innerHTML += "임의의 난수 발생: " + Math.random() + "<br>";
+           
+            //round() : 반올림
+            //floor() : 내림
+            //ceil() : 올림
+            doc.innerHTML += "반올림: " + Math.round(123.56) + "<br>";
+            doc.innerHTML += "내림: " + Math.floor(123.456) + "<br>";
+            doc.innerHTML += "올림: " + Math.ceil(123.456) + "<br>";
+
+            //0~9 임의의 난수
+            doc.innerHTML += "0~9 임의의 난수 발생: " + (Math.floor(Math.random()*10)) + "<br>";
+            //1~10 임의의 난수
+            doc.innerHTML += "1~10 임의의 난수 발생: " + (Math.floor(Math.random()*10+1)) + "<br>";
+
+            doc.innerHTML += "PI: " + Math.PI + "<br>" + Math.E;
+
+        }
+        function randomBgColor(){
+            //0~255
+           // let i = document.getElementsByTagName("div")[0];
+
+            //let r = Math.floor(Math.random() * 256);
+            //let g = Math.floor(Math.random() * 256);
+            //let b = Math.floor(Math.random() * 256);
+            let rNum = function(){
+                return Math.floor(Math.random()*256);
+            }
+
+            document.body.style.backgroundColor = "rgb(" + rNum() + "," + rNum() + "," + rNum() + ")";            
+        }
+    </script>
+</head>
+<body>
+    <h1>Math 객체</h1>
+    수학 계산을 위한 내장객체.
+    <div></div>
+    <button onclick="mathTest();">확인</button>
+    <hr>
+    <h3>랜덤으로 배경색 바꾸기</h3>
+    <p>body의 배경색을 랜덤으로 변경</p>
+    <button onclick="randomBgColor();">배경색 변경</button>
+</body>
+</html>

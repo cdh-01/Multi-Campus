@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            border: 2px solid purple;
+            width: 400px;
+            height: 200px;
+            background-color: darksalmon;
+        }
+    </style>
+    <script>
+       /* function printValue(){
+            let buyer = document.getElementsByTagName("input")[0].value;
+
+            let product = document.getElementById("pname").value;
+
+            let price = document.getElementsByName("price")[0].value;
+
+            document.getElementsByTagName("div")[0].innerHTML = 
+                        "구매자 : " + buyer + "<br>" +
+                        "상품명 : " + product + "<br>" + 
+                        "가격 : " + price;
+        }*/
+        window.onload = function(){
+            document.getElementsByTagName("button")[0].onclick = () =>{
+                let str = "";
+                let userName = document.getElementsByTagName("input")[0].value;
+                str = "구매자: " + userName + "님<br>";
+
+                let product = document.getElementById("pname").value;
+                str += "<b>상품명 : " + product + "<br></b>";
+
+                let price = document.getElementsByName("price")[0].value;
+                str += "가격 : " + price + "만원"; 
+
+                let res = document.querySelector("div");
+                /*
+                res.innerHTML += "구매자: " + userName + "님<br>";
+                res.innerHTML += "<b>상품명 : " + product + "<br></b>";
+                res.innerHTML += "가격 : " + price + "만원"; 
+                */
+
+                res.innerHTML = str;
+
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>HTMLl태그에 접근</h1>
+    구매자는 태그 이름으로, 상품명은 id로, 구매가격은 name으로 접근
+    <br><br>
+    <label>구매자 : </label>
+    <input type="text" placeholder="구매자 이름을 입력하세요">
+
+    <br><br>
+    <label>상품명 : </label>
+    <input type="text" id="pname" placeholder="구매 상품명을 입력하세요">
+
+    <br><br>
+    <label>가 격 : </label>
+    <input type="text" name="price" placeholder="구매 가격을 입력하세요">
+
+    <br><br>
+    <button onclick="printValue();">입력값 출력하기</button>
+    <!-- 해당 버튼 클릭하여 함수 실행 -->
+
+    <br><br>
+    <div></div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    <script>
+        $(function(){
+            $("p:eq(0)").on("click", function(){
+                //태그 삭제
+                $(this).remove();
+            });
+            $("p:eq(1)").on("click", function(){
+                //태그 내부의 내용만 지운다.
+                $(this).empty();
+            });
+            $("p:eq(2)").on("click", function(){
+                $(this).removeAttr("style");
+            });
+        })
+    </script>
+</head>
+<body>
+    <h1>엘리먼트 제거</h1>
+
+    <div>
+        <p>remove()</p>
+        <p>empty</p>
+        <P style="color: red;">removeAttr()</P>
+    </div>
+</body>
+</html>

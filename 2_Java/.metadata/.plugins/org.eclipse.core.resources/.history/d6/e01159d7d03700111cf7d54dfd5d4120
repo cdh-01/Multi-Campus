@@ -1,0 +1,22 @@
+package com.test01;
+
+public class Operator04 {
+	public static void main(String[] args) {
+		//Operator04 op04 = new Operator04();
+		//op04.test01();
+		
+		//준비+실행 
+		new Operator04().test01();
+		
+	}
+	
+	public void test01() {
+		//삼항연산자
+		//항목이 3개 -> (조건식) ? 참 : 거짓;
+		
+		int num = 0;
+		
+		String res = (num>0)? "양수다." : "양수가 아니다.";
+		System.out.println(res);
+	}
+}

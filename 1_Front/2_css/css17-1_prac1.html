@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>연습1</title>
+
+    <style>
+        body{
+            width: 1024px;
+        }
+        img{
+            width: 150px;
+        }
+        .logo{
+            float: left;
+        }
+        .login{
+            float: right;
+        }
+        .header>h1{
+            float: left;
+            margin-left: 25%;
+        }
+        .menu{
+            clear: both;
+        }
+        ul{
+            list-style:none;
+        }
+        .menu li{
+            display: inline-block;
+            margin: 0 40px;
+        }
+        .content{
+            background-color: gray;
+            height: 500px;
+        }
+        .footer{
+            background-color: skyblue;
+            height: 100px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+
+        <div class="logo">
+            <img id="img" src="../0_sample/img04.png">
+        </div>
+
+        <h1>MYMain</h1>
+
+        <div class="login">
+            <form>
+                <table>
+                    <tr>
+                        <td>아이디</td>
+                        <td><input type="text" name="id" id="id"></td>
+                    </tr>
+                    <tr>
+                        <td>패스워드</td>
+                        <td><input type="password" name="pw" id="pw"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="submit" value="로그인">
+                            <input type="reset" value="취소">
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+        
+        <div class="menu">
+            <ul>
+                <li>메인</li>
+                <li>공지사항</li>
+                <li>자유게시판</li>
+                <li>갤러리</li>
+                <li>회원관리</li>
+                <li>채팅하기</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="content">
+        content 내용
+    </div>
+
+    <div class="footer">
+        Copyright © 1998-2019 multi Info Edu ~ ~
+    </div>
+</body>
+</html>

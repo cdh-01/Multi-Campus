@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>연산자</title>
+    <script>
+        function op01() {
+            let var1 = 22;
+            console.log(`var1 : ${var1}`);
+
+            var1 = "데이터";
+            console.log(`var1 : ${var1}`);
+
+            const var2 = [1, 2]; //배열
+            var1 = var2;
+            console.log(`var1 : ${var1}`);
+
+            var1 = 11>1;
+            console.log(`var1 : ${var1}`);
+
+            var1 = sumVal() + 3;
+            console.log(`var1 : ${var1}`);
+            console.log(sumVal());
+
+            //let doc = document.getElementById('id');
+        }
+        // const sumVal = () => 11+22; 아래와 같은 표현
+        function sumVal() {
+            return 11 + 22;
+        }
+        
+        const op02 = () => {
+            let num = 11 + 22;
+            console.log(`11+22 = ${num}`);
+            num = 11 - 22;
+            console.log(`11-22 = ${num}`);
+            num = 11 * 22;
+            console.log(`11*22 = ${num}`);
+            num = 11 / 22;
+            console.log(`11/22 = ${num}`);
+            num = 10 % 3;
+            console.log(`10%3 = ${num}`);
+
+            //복합대입연산자
+            num = 10;
+
+            //num에 20을 더하고 싶다! 
+            //num = num + 20;
+            num += 20;
+            console.log(`num += 20 : ${num}`);
+
+            num -= 5;
+            console.log(`num -= 5 : ${num}`);
+
+            num *= 4;
+            console.log(`num *= 4 : ${num}`);
+
+            num /= 2;
+            console.log(`num /= 2 : ${num}`);
+
+        }
+        window.onload = () => { // 윈도우가 로드 완료 되면 실행
+            document.getElementsByTagName("h3")[2].onclick = () => {
+                //증감연산자
+                let num = 10;
+                num++; // 후위연산자
+                console.log(`num++ : ${num}`);
+                ++num; // 전위
+                console.log(`++num : ${num}`);
+
+                console.log("------------------");
+                console.log(`++num : ${++num}`);
+                console.log(`num++ : ${num++}`);
+                console.log(`num : ${num}`);
+
+                num = 10;
+                let no = 0;
+                no = 100 + ++num;
+                console.log(no, num);
+
+                num = 10;
+                no = 0;
+                no = 100 + num++;
+                console.log(no, num);      
+                
+                num += 2;
+
+                let and = true && true;
+                console.log(and);
+
+                and = 10>0 && 5<10;
+                console.log(and);
+                //if문의 조건식에 많이 활용
+
+                let or = true || false;
+                console.log(or);
+
+                let not = true;
+                console.log(`not: ${!not}`);
+                
+                
+            }
+            document.getElementsByTagName("h3")[3].addEventListener("click", function(){
+                // == : 타입과 상관없이 비교하여 같은지 확인 
+                // === : 타입과 값이 모두 같은지 확인
+                console.log(`1==1 : ${1==1}`);
+                console.log(`1=='1' : ${1===1}`);
+
+                console.log(`1=="1" : ${1=="1"}`);
+                console.log(`1==="1" : ${1==="1"}`);
+
+                //!= : 다른지 확인
+                console.log(`1!=2 : ${1!=2}`);
+                console.log(`2!=2 : ${2!=2}`);
+
+                console.log(`4>3 : + ${4>3}`);
+                console.log(`4>=3: ${4>=3}`);
+            });
+        }
+    </script>
+</head>
+<body>
+    <h1>연산자</h1>
+    <h3>1. 대입 연산(=) : 우측의 데이터를 좌측의 변수에다 대입.</h3>
+    <h3 onclick="op01();">1. 대입 연산(=) : 우측의 데이터를 좌측의 변수에다 대입.</h3>
+    <h3 onclick="op02();">2. 산술연산자(+, -, *, /, %), 복합대입연산자(산술+대입, +=, -=...)</h3>
+    <h3>3. 증감연산자(++, --), 논리연산자(&&, ||, !)</h3>
+    <h3>4. 비교연산자(==, ===, !=, !==, >, <, >=, <=)</h3>
+    <hr>
+    <h3>연산자를 이용한 짧은 조건문 사용</h3>
+    <script>
+        document.getElementsByTagName("h3")[4].addEventListener("click", () => {
+            //alert("ff");
+            //prompt를 이용하여 숫자를 하나입력 받는다.
+            //입력받은 숫자가 짝수인지 홀수인지 판단하여 alert창을 띄운다.
+
+            //[1]입력 받기 
+            //[2]판단하기
+            let num = window.prompt("숫자를 입력하세요.");
+            console.log(typeof num);
+
+            num = Number(num);
+            console.log(typeof num);
+
+            if (num % 2 == 0) {
+                alert("입력하신 숫자는 짝수입니다.");
+            }
+            if (num % 2 !== 0) {
+                alert("입력하신 숫자는 홀수입니다.");
+            }
+
+        });
+    </script>
+
+</body>
+</html>

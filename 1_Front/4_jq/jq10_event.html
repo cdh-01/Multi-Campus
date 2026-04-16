@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            width: 400px;
+            height: 200px;
+            border: 2px solid red;
+            padding: 20px;
+        }
+        div p:first-child{
+            width: 150px;
+            height: 150px;
+            border: 1px solid blue;
+            text-align: center;
+            line-height: 150px;
+            float: left;
+        }
+        div p:last-child{
+            width: 150px;
+            height: 150px;
+            border: 1px solid blue;
+            text-align: center;
+            line-height: 150px;
+            float: right;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    <script>
+        $(function(){
+            $("a:eq(0)").click(function(e){
+                alert("a클릭!");
+
+                e.stopPropagation(); // 전파되는 이벤트를 막아준다
+
+                e.preventDefault(); // 이벤트로 인한 기본 동작 막기
+
+            });
+            $("p").click(function(e){
+                alert("p클릭!");
+                //현재 dom에 있는 p태그들 다 찾아서 이벤트 등록! 
+                
+            });
+            $("div").click(function(){
+                alert("div클릭!");
+            });
+
+            $("a:eq(1)").bind({
+                "mouseenter":function(){
+                    $(this).css("background-color","pink");
+                },
+                "mouseleave":function(){
+                    $(this).css("background-color","skyblue");
+                }
+            });
+
+            $("span").click(function(){
+                alert("span 클릭!");
+                //$("a:eq(1)").unbind();
+                $("a:eq(1)").off("mouseleave");
+            });
+
+            $("button").on("click",function(){
+                //body에 p태그 추가
+                $("body").append("<p>새로 추가된 p태그</p>");
+            });
+            $("body").on("click","p",function(){
+                alert("새로 추가된 요소도 이벤트 적용!");
+            });
+        })
+    </script>
+</head>
+<body>
+    <!-- 이벤트 전파 
+        : 각 요소가 서로 포함관계(중첩)인 경우
+        요소 중 하나에 이벤트 발생하면 중첩된 요소들도 이벤트가 전파된다.
+    -->
+    <div>
+        <p>
+            <a href="https://www.naver.com">클릭!</a>
+        </p>
+        <p>
+            클릭!
+        </p>
+    </div>
+    <div>
+        <p>
+            <a href="https://www.google.com">클릭!</a>
+        </p>
+        <p>
+            클릭!
+        </p>
+    </div>
+    <span>unbind() : 이벤트 해제</span>
+    <hr>
+    <button>태그 추가</button>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .menu{
+            width: 150px;
+            background-color: hotpink;
+            position: absolute;
+        }
+        #menu2{
+            left: 170px;
+        }
+        #menu3{
+            left: 330px;
+        }
+        a{text-decoration: none;}
+    </style>
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    <script>
+        $(function(){
+            $(".menu div").css("display","none");
+            //각 메뉴에 마우스가 올라오면 그 하위 메뉴를 보이게끔 처리 
+            $(".menu").hover(function(){
+                
+                $(this).children("div").show();
+            },function(){
+                //마우스가 내려갔을때
+                $(this).children("div").hide();
+            });
+            
+            /*$(".menu").on("mouseenter", function(){
+                $(this).children("div").show();
+            });
+            $(".menu").on("mouseleave", function(){
+                $(this).children("div").hide();
+            });*/
+            // prop:속성
+            //$(".menu").on().css({mouseenter:function(){}, mouseleave:function(){}, click:function(){}})
+        })
+    </script>
+</head>
+<body>
+    <h1>Dom 탐색</h1>
+
+    <div id="menu1" class="menu">
+        <a href="jq06_dom01.html">필터링</a>
+        <div>.eq()</div>
+        <div>.slice()</div>
+        <div>.first()</div>
+        <div>.last()</div>
+    </div>
+
+    <div id="menu2" class="menu">
+        <a href="jq07_dom01.html">트리탐색</a>
+        <div>.find()</div>
+        <div>.children()</div>
+        <div>.parent()</div>
+        <div>.next()</div>
+    </div>
+
+    <div id="menu3" class="menu">
+        <a href="jq08_dom03.html">기타 탐색</a>
+        <div>.add()</div>
+        <div>.is()</div>
+    </div>
+</body>
+</html>

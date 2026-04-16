@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img{
+            width: 300px;
+            height: 300px;
+        }
+        a{
+            font-size: 30px;
+            text-decoration: none;
+        }
+    </style>
+    <script>
+        window.onload = function(){
+            let count = 1;
+
+            //오른쪽 a태그 
+            document.querySelectorAll("a")[1].onclick=function(){
+                //let imgAlt = document.querySelector("img").alt;
+                let imgAlt = document.querySelector("img").getAttribute("alt");
+                console.log(imgAlt);
+
+                if(imgAlt == "img03"){
+                    //지금 화면에 보이는 이미지가 img03일 경우, 마지막 이미지일 경우
+                    count = 1;
+                    document.querySelector("img").setAttribute("alt", "img01");
+                    document.querySelector("img").setAttribute("src", "./0_sample/img01.png")
+                }else{
+                    document.querySelector("img").setAttribute("alt", "img0" + (++count));
+                    document.querySelector("img").setAttribute("src", "./0_sample/img0"+count+".png")
+                }    
+            }
+            //왼쪽 a태그 
+            document.querySelectorAll("a")[0].onclick=function(){
+
+                let img = document.querySelector("img");
+                let imgAlt = img.getAttribute("alt");
+                console.log(imgAlt);
+
+                if(imgAlt == "img01"){
+                    //지금 화면에 보이는 이미지가 img03일 경우, 마지막 이미지일 경우
+                    count = 3;
+                    img.setAttribute("alt", "img03");
+                    img.setAttribute("src", "./0_sample/img03.png")
+                }else{
+                    img.setAttribute("alt", "img0" + (--count));
+                    img.setAttribute("src", "./0_sample/img0"+count+".png")
+                }    
+            }
+        }
+    </script>
+</head>
+<body>
+    <div>
+        <a id="lt" href="#">⏪</a>
+        <img alt="img01" src="./0_sample/img01.png">
+        <a id="lt" href="#">⏩</a>
+    </div>
+
+    <!-- attribute : html에 적혀있는 값(초기값), property: js에서 현재 값 -->
+    <br>
+    <input type="text" value="입력값" id="val">
+    <input type="checkbox" id="chk" checked>
+    <button onclick="test();">확인</button>
+    <script>
+        function test(){
+            let input = document.querySelector("#val");
+            console.log(input.id, input.getAttribute("id"));
+            console.log(input.value, input.getAttribute("value"));
+
+            /*변경
+            input.id = "v";
+            console.log(input.id, input.getAttribute("id"));
+            input.value="테스트 중";
+            console.log(input.value, input.getAttribute("value"));
+            */
+            
+            let checkbox = document.querySelector("#chk");
+            console.log(checkbox.checked);
+            console.log(checkbox.getAttribute("checked"));
+
+        }
+    </script>
+</body>
+</html>

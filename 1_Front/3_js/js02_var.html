@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>변수 variable</title>
+    <script>
+        console.log(test); //undefined 출력!
+        //변수 선언
+        //키워드(let, const, var) 변수명;
+        var test; //빈방 생성!
+        console.log(test); //콘솔창에 test변수 출력, undefined 출력!
+        test = 10;
+        console.log(test); //10 출력!
+
+        let test2 = 2;
+        console.log(test2);
+
+
+        const test3 = 3; 
+        console.log(test3);
+        //test3=30 //에러, 변경 불가, immutable 변수
+         
+        //전역변수
+        let variable=10; //전역변수, 값 유지, 공용으로 사용 가능
+
+        function test01(){
+            variable = variable + 5;
+            console.log(variable);
+        }
+
+        function test02(){
+            let variable2 = variable + 100; //지역변수, 함수 내에서만 사용 가능, 함수 종료시 소멸
+            console.log(variable2);
+            alert(variable2);
+        }
+
+        function test02_1(){
+            console.log(variable);  
+            console.log(variable2); //에러, 지역변수는 함수 내에서만 사용 가능
+        }
+
+        function test03(){
+            let variable3 = "문자";
+            console.log(variable3 + " : " + typeof variable3);
+
+            //숫자(number) 타입으로 변경
+            variable3 = 5;
+            console.log(variable3 + ": " + typeof variable3);
+            console.log(`${variable3} : ${typeof variable3}`);
+            //탬플릿 리터럴 : 문자열 내에서 변수의 값이나 표현식을 쉽게 사용할 수 있도록 하는 문법, 백틱(`)으로 감싸고 ${}안에 변수나 표현식 작성
+
+            //불리언(boolean) 타입으로 변경
+            variable3 = true;
+            console.log(variable3 + " : " + typeof variable3);
+
+            //null 타입으로 변경
+            variable3 = null;
+            console.log(variable3 + " : " + typeof variable3);
+
+            //객체(object)
+            // 배열
+            variable3 = [1, 2, 3, 4];
+            console.log(variable3 + " : " + typeof variable3);
+            // 객체
+            variable3 = {name:"이창진", age:20};
+            console.log(variable3.name + " : " + typeof variable3);
+
+            variable3 = function(){alert("변수의 타입");}
+            console.log(variable3 + " : " + typeof variable3);
+        }
+    </script>
+</head>
+<body>
+    <!-- 변수 : 데이터를 저장하는 공간 -->
+    <h1>변수</h1>
+    <h3>변수 선언 규칙</h3>
+    <ol>
+        <li>대소문자 구분한다.</li>
+        <li>영문,$,_로 시작해야 한다.</li>
+        <li>영문,숫자,$,_ 포함하여 생성 가능하다.</li>
+        <li>예약어, 키워드를 사용할 수 없다.</li>
+    </ol>
+
+    <hr>
+    <h3>변수의 범위</h3>
+    <ol>
+        <li>
+            전역 변수 : 다른 함수들에서도 공용으로 사용 가능(값 유지)
+            <button onclick="test01();">확인</button>
+        </li>
+        <li>
+            지역 변수 : 특정 함수 내에서만 사용 가능, 함수 종료시 소멸
+            <button onclick="test02();">확인</button>
+            <button onclick="test02_1();">확인2</button>
+        </li>
+    </ol>
+
+    <hr>
+    <h3>변수의 타입</h3>
+    <ol>
+        <li>var, let, const 키워드를 사용하여 변수를 선언한다.</li>
+        <li>
+            변수의 타입은 저장되는 데이터의 종류에 따라 결정.
+            <button onclick="test03();">확인</button>
+        </li>
+    </ol>
+
+    <hr>
+    <h3>Infinity, NaN</h3>
+    <ol>
+        <li>Infinity : 양의 무한대, 0으로 나누었을 때</li>
+        <li>NaN : Not a Number, 숫자가 아닌 값
+            <button onclick="test04();">확인</button>
+        </li>
+    </ol>
+    <script>
+        function test04(){
+            //정상적인 숫자가 아님을 의미.
+            const infi = 10/0;
+            console.log(infi); //Infinity 출력
+
+            const nan = 'String' / 2;
+            console.log(nan);
+
+            console.log(Infinity > 100000000000000000000); //true
+            console.log(-10/0); //-Infinity
+
+            console.log(NaN === NaN); //false, NaN은 자기 자신과도 같지 않음
+            console.log(Number.isNaN(nan)); //true, NaN인지 확인하는 메서드
+        }
+    </script>
+</body>
+</html>

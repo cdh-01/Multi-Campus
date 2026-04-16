@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function tableVal(){
+            let doc = document.forms[0];
+            let vals = [doc.id.value, doc.pw.value, doc.addr.value, doc.phone.value];
+            
+
+            //유효성검사
+            for(let i=0; i<vals.length; i++){
+                if(vals[i]=="" || vals[i]==undefined || vals[i]==null){
+                    alert("모두 다 입력해 주세요!!");
+                    test=false;
+                    return; //함수 종료!
+                }
+            }
+
+            //tr태그를 생성하여 입력받은 vall의 값을 활용해 table에 추가 
+            let tr = createRow(vals);
+            document.getElementById("addtr").append(tr);
+        }
+
+        function createRow(vals){
+            //tr태그 생성한 뒤 리턴
+            let tr = document.createElement("tr");
+            //<tr></tr>
+
+            //let td1 = document.createElement("td");
+            //td1.textContent=vals[0];
+            //tr.append(td1);
+
+            for(let i=0; i<vals.length; i++){
+                let td = document.createElement("td");
+                td.textContent = vals[i];
+                tr.append(td);
+                
+            }
+            let delTd = document.createElement("td");
+            delTd.innerHTML = "<input type='button' value='삭제' onclick='delRow(this);'>";
+            tr.append(delTd);
+
+            console.log(tr);
+
+            return tr;
+        }
+
+        function delRow(ele){
+            console.log(ele.parentNode.parentNode);
+            //document.getElementById("addtr").children[0]
+            //클릭된 삭제버튼을 포함한 tr을 선택 
+            //ele.parentNode.parentNode.remove();
+            document.getElementById("addtr").removeChild(ele.parentElement.parentElement);
+
+            //siblings(형제 요소) : nextSibling, previousSibling, nextElementSibling, previousElementSibling
+        }
+
+        function delVal(){
+            //테이블에 보여지는 데이터 모두 삭제 
+            // <tr>태그 다 삭제 
+            let tbody = document.getElementById("addtr");
+            console.log(tbody.lastChild);
+
+            while(tbody.firstChild != null){
+                tbody.firstChild.remove();
+            }
+        }
+    </script>
+</head>
+<body>
+    <form>
+        <table id="intable">
+            <tr>
+                <td>아이디 : </td>
+                <td><input type="text" name="id"></td>
+            </tr>
+            <tr>
+                <td>비밀번호 : </td>
+                <td><input type="text" name="pw"></td>
+            </tr>
+            <tr>
+                <td>주소 : </td>
+                <td><input type="text" name="addr"></td>
+            </tr>            
+            <tr>
+                <td>전화번호 : </td>
+                <td><input type="text" name="phone"></td>
+            </tr>            
+        </table>
+        <input type="button" value="추가" onclick="tableVal();">
+        <input type="button" value="삭제" onclick="delVal();">
+    </form>
+    <hr>
+    <div di="addtable">
+        <table border="1" id="ctb">
+            <col width="100px"><col width="100px"><col width="100px"><col width="100px"><col width="100px">
+            <thead>
+                <tr>
+                    <th>아이디</th>
+                    <th>비밀번호</th>
+                    <th>주 소</th>
+                    <th>전화번호</th>
+                    <th>삭 제</th>
+                </tr>
+            </thead>
+            <tbody id="addtr"></tbody>
+        </table>
+    </div>
+</body>
+</html>

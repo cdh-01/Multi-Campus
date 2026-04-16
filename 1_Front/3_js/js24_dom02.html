@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        const createEle = function() { 
+            //엘리먼트 생성
+            
+            //1. 엘리먼트 객체 생성
+            let div = document.createElement("div");
+
+            console.log(div);
+            //<div></div>
+
+            //2. 텍스트 객체 생성
+            let txt = document.createTextNode("엘리먼트 생성 메소드");
+            div.appendChild(txt);
+            //<div>엘리먼트 생성 메소드</div>
+
+            //3. 속성 생성
+            let attr = document.createAttribute("style");
+            //style=""
+            attr.nodeValue = "border: 2px solid blue";
+            //style="border: 2px solid blue"
+
+            //4. 속성 추가 
+            div.setAttributeNode(attr);
+            //<div style="border: 2px solid blue">엘리먼트 생성 메소드</div>
+
+            //5. body에 추가
+            document.body.appendChild(div);
+        }
+        function createEle2(){
+            let div = document.createElement("div");
+            div.innerText = "엘리먼트 생성하기2";
+            div.style.border = "1px solid red";
+
+            console.log(div);
+
+            document.body.appendChild(div);
+        }
+    </script>
+</head>
+<body>
+    <button onclick="createEle();">엘리먼트 생성하기</button>
+    <button onclick="createEle2();">엘리먼트 생성하기2</button>
+</body>
+</html>

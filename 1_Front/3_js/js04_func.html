@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>function</title>
+    <script>
+        function func01(){
+            alert("명시적 함수");
+        }
+
+        const func02 = function(){
+            alert("익명 함수");
+        }
+
+        function func03(){
+            prn(function(msg){
+                //콜백함수
+                alert(msg);
+            });
+        }
+        function prn(data){
+            /*
+            let data = function(msg){alert(msg);}
+            */
+            data("안녕하세요! 리터럴 입니다.");
+        }
+        //클로저 : 함수에 선언된 변수(정보)를 기억하고, 실행이 완료 된 후에도 기억하고 접근하는 것
+        // 함수안 함수, 외부함수 안에 있는 내부함수(외부함수에 접근 가능-변수등)
+
+        function func04(){
+            const tmp = closureTest("최동혁");
+            tmp();
+            tmp();
+        }
+        function closureTest(val){
+            const msg = "입니다.";
+            function addVal(){
+                alert(val+" "+msg);
+            }
+            return addVal;
+        }
+
+        function outer(){
+            let num = 10;
+
+            return function(){
+                num = num + 10;
+                console.log(num);
+            }
+        }
+        const temp = outer();
+        temp();
+
+        //[1] 매개변수x, return x, 본문 한줄
+        function basic1(){
+            console.log("1");
+        }
+        const arrow = () => {console.log("1")}
+
+        //[2] 매개변수o, return o, 본문x 
+        function basic2(no1){
+            return no1*10;
+        }
+        const arrow2 = (no1) => no1*10; //()생략, {} 생략
+        const arrow2_1 = () => 10*0; //매개변수 없을 시에는 ()생략 불가능
+
+        function basic3(no1, no2){
+            return no1+no2;
+        }
+        const arrow3 = (no1, no2) => no1+no2;
+        
+        let arrow4 = () => {
+            alert("code");
+            console.log("code");
+            return "return";
+        }
+        
+    </script>
+</head>
+<body>
+    <h1>함수의 종류</h1>
+    <p onclick="func01();">1. 명시적 함수</p>
+    <p onclick="func02();">2. 익명 함수</p>
+    <p onclick="func03();">3. 리터럴 함수</p>
+    <hr>
+    <p onclick="func04();">클로저(closure)</p>
+</body>
+</html>

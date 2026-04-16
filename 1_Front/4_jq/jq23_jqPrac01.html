@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+<script>
+    $(function(){
+        $("tr").on("click", function(){
+
+            if( !$(this).is( $("tr").eq(0) ) ) {
+                $("tr").removeAttr("style");
+                $(this).css("background-color", "red");
+                $(this).children().each(function(i){
+                    $("span").eq(i).text($(this).text());
+                });
+            }
+        })
+    })
+</script>
+
+<body>
+    <table border="1">
+        <tr>
+            <th>번호</th>
+            <th>제목</th>
+            <th>조회수</th>
+            <th>작성일자</th>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>3번제목</td>
+            <td>0</td>
+            <td>26-04-10</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>2번제목</td>
+            <td>20</td>
+            <td>26-04-09</td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>1번제목</td>
+            <td>11</td>
+            <td>26-04-08</td>
+        </tr>
+    </table>
+    선택된 행: 
+    <span id="s1"></span> /
+    <span id="s2"></span> /
+    <span id="s3"></span> /
+    <span id="s4"></span>
+
+    <p>
+        1번째 줄을 제회한, <br>
+        클릭한 tr의 배경색을 'red'로 바꾸고 해당 tr의 text들을 아래 span에다 하나씩 추가하여 확인
+    </p>
+</body>
+</html>

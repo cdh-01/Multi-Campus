@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form</title>
+</head>
+<body>
+    <!-- 
+    form태그는 html에서 사용자가 입력할 수있는 양식을 제공하는 태그.
+        *action 속성: 입력된 값들을 어디로 전달할지 설정
+        *method 속성 : 어떤 방식으로 데이터를 전달할지 설정(get, post)
+        get : url에 입력된 값이 노출되는 방식, 검색 기능 등에 사용
+        post : url에 입력된 값이 노출되지 않는 방식, 로그인, 회원가입   
+    -->
+    <form action="./html08_img.html" mothod="get">
+        검색&nbsp;&nbsp;
+        <input type="text" name="search">&nbsp;&nbsp;             
+        <input type="submit" value="확인">
+    </form>
+    <!-- 
+    type="submit" : 버튼을 클릭했을 때 form 설정된 action이라는 속성에 지정된 경로로
+                    method라는 속성에 설정된 방식으로 input태그에 입력된 값을 전달한다.
+    -->
+
+    <hr>
+
+    <form>
+        <fieldset>
+        <legend>필드셋으로 영력을 묶어 구분</legend>
+            입력1 : <input type="text"><br>
+            입력2 : <input type="text"><br>
+            입력3 : <input type="text"><br>
+        </fieldset>
+        <fieldset>
+        <legend>필드셋의 제목을 작성하는 부분</legend>
+            입력1 : <input type="text"><br>
+            입력2 : <input type="text"><br>
+            입력3 : <input type="text"><br>
+        </fieldset>        
+    </form>
+
+    <hr>
+    <form method="post" action="">
+        <h2>text와 관련된 input 태그</h2>
+        <p>type="text"</p>
+        <p>- 한 줄 짜리 텍스트 입력할 수 있는 텍스트박스</p>
+        I D : <input type="text" name="userid" placeholder="아이디를 입력하세요" maxlength="5"
+        value="현대이지웰" size="10">
+        <p>type="password"</p>
+        <p>- 비밀번호를 입력할 수 있는 텍스트박스</p>
+        P W : <input type="password" name="userpw" placeholder="비밀번호를 입력하세요"> 
+        <p>type="search", "email"...</p>
+        <p>- 겉모습은 "text"와 유사. 각각의 정보에 맞게 분화된 기능을 제공하는 텍스트박스</p>
+        검색 : <input type="search" name="searchtxt" placeholder="검색어를 입력하세요"><br>
+        이메일 : <input type="email" name="email"><br>
+        전화번호 : <input type="tel" name="phone" pattern="[0-9]{3}-[0-9]{4}-[0-9]{4}"><br>
+        <input type="submit" value="확인">
+    </form>
+
+    <br>
+    <hr>
+    <br>
+
+    <form>
+        <h2>숫자와 관련된 input 태그</h2>
+        <p>type="number", "range"</p>
+        <p>number-입력창에 숫자 입력</p>
+        수량 : <input type="number" min="0" max="100" step="10"><br>
+        <p>range-슬라이드바 형태로 숫자 입력</p>
+        점수 : <input type="range" min="0" max="100" step="10" name="score">
+        <input type="submit" value="확인">
+    </form>
+
+    <br>
+    <hr>
+    <br>
+    <form>
+        <h2>날짜/시간 관련된 input 태그</h2>
+        <h3>"date", "month", "time", "datetime-local"</h3>
+        date : <input type="date" name="date"><br>
+        month : <input type="month" name="month"><br>
+        week : <input type="week" name="week"><br>
+        time : <input type="time" name="time"><br>
+        datetime-local : <input type="datetime-local" name="datetime"><br>
+        <input type="submit" value="확인">
+    </form>
+
+    <br><hr><br>
+
+    <form> 
+        <h2>라디오버튼, 체크박스</h2>
+        <h3>"radio"</h3>
+        사이즈 : <input type="radio" name="size" value="s" id="ss"> <label for="ss">Small </label>&nbsp;&nbsp;
+                <input type="radio" name="size" value="m" id="mm"> <label for="mm">Medium </label>&nbsp;&nbsp;
+                <input type="radio" name="size" value="l" id="ll"> <label for="ll">Large</label>
+        <h3>"checkbox"</h3>
+        <!-- id를 부여하고 label과 연결 -->
+        추가 토핑 : <input type="checkbox" name="topping" value="d" id="dd"><label for="dd">시럽</label>&nbsp;&nbsp;
+                    <input type="checkbox" name="topping" value="o" id="oo"><label for="oo">설탕</label>&nbsp;&nbsp;
+                    <input type="checkbox" name="topping" value="p" id="pp"><label for="pp">샷추가</label>&nbsp;&nbsp;
+                    <input type="checkbox" name="topping" value="i" id="ii"><label for="ii">얼음많이</label>&nbsp;&nbsp;
+        <input type="submit" value="ok">
+    </form>
+
+    <form>
+        <h2>그 밖에 input태그들...</h2>
+        색상선택 : <input type="color" name="color"><br>
+        파일선택 : <input type="file" name="file"><br>
+        안보임 : <input type="hidden" name="hidden" value="1"><br>
+        <input type="submit" value="확인">
+    </form>
+
+    <br><hr><br>
+
+    <form>
+        <h3>select&option</h3>
+        <!-- 여러 옵션들 중에서 사용자가 원하는 옵션을 선택하고 데이터를 입력 받고자 할때 사용한다. -->
+        <select name="na">
+            <option value="ko">한국</option>
+            <option value="jp">일본</option>
+            <option value="us">미국</option>
+            <option value="cn">중국</option>
+            <option value="uk">영국</option>
+        </select>
+
+        <h4>select태그의 속성</h4>
+        <select size="3" multiple>
+            <option value="ko">한국</option>
+            <option value="jp">일본</option>
+            <option value="us">미국</option>
+            <option value="cn">중국</option>
+            <option value="uk">영국</option>
+        </select>
+        <br>
+        <input type="submit" value="확인">
+    </form>
+
+    <br><hr><br>
+    <form>
+        <h3>textarea태그</h3>
+        <p>input태그의 type="text"와 비슷하지만 여러줄의 텍스트를 입력할 수 있다.</p>
+        <textarea name="content" cols="30" rows="5" style="resize: none;"></textarea>
+        <br><input type="submit" value="확인">
+    </form>
+
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

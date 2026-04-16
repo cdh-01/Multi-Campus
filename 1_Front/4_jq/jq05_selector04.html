@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    <script>
+        $(function(){
+            //== window.onload = function(){}
+
+            //id가 signal인 form에 submit 이벤트가 발생하면 실행 
+            /*$("#signal").submit(function(){
+                if($(".infobox").val()=="" || $(".infobox").val()==null){
+                    $(".error").show();
+                    return false;
+                }
+            });*/
+            $("#signal").on("submit", function(e){
+                if($(".infobox").val()=="" || $(".infobox").val()==null){
+                    $(".error").show();
+                    //return false;
+                    e.preventDefault(); //기본동작을 막는 역할
+                }                
+            });
+
+            $("#confirm").on("click", ()=>{
+                if($("input[name=chk]:checked").length==0){
+                    alert("하나 이상 선택하세요");
+                }else{
+                    $("input[name=chk]:checked").each(function(i){
+                        let chk = $("input[name=chk]:checked").eq(i);
+                        console.log(chk);
+                        //let chk = $(this);
+
+                        let type = chk.next().text();   //다음 태그의 텍스트
+                        let price = chk.val();  //해당 요소의 값 
+
+                        $("#res").append(`${type}의 가격: ${price}원<br>`);
+                    });
+                }
+            });
+        })
+        function allChk(checked){
+            $("input[name=chk]").each(function(){
+                $(this).prop("checked", checked);
+            });
+        }
+    </script>
+</head>
+<body>
+    <form action="" method="" id="signal">
+        <div>
+            <span class="label">User Id</span>
+            <input type="text" class="infobox" name="userId">
+            <span class="error" style="color:red; display: none;">반드시 입력하세요!!</span>
+        </div>
+        <input type="submit" class="submit" value="입력하기">
+    </form>
+    <hr>
+    <fieldset>
+        <legend>체크 여부 확인</legend>
+        <input type="checkbox" name="all" onclick="allChk(this.checked);">전체선택<br>
+
+        <input type="checkbox" name="chk" value="1400"><b>시내버스</b><br>
+        <input type="checkbox" name="chk" value="40000"><b>고속버스</b><br>
+        <input type="checkbox" name="chk" value="80000"><b>고속철도</b><br>
+
+        <input type="button" value="확인" id="confirm"><br>
+
+        <span>가격</span>
+        <div id="res"></div>
+
+    </fieldset>
+</body>
+</html>

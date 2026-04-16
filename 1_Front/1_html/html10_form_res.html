@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<script>
+    /*javascript 작성 가능한 공간*/
+    let test; //변수 선언 (데이터 저장)
+    
+    window.onload = function() { //페이지가 로드되면 실행되는 함수
+        test = location.search; //주소창의 ?이후의 문자열을 가져옴
+        window.alert(test); //test 변수에 저장된 값을 경고창으로 표시
+
+        document.getElementById("res").innerText = test; //id가 res인 요소의 텍스트 내용을 test 변수의 값으로 설정
+    }
+
+    function tt() {
+        document.getElementById("res").innerText = "h1 클릭!!";
+    }
+</script>
+</head>
+<body>
+    <h1 onclick="tt();">Res</h1>
+    <div id="res"></div>
+    
+</body>
+</html>

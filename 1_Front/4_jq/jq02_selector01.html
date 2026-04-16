@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-4.0.0.js" 
+            integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" 
+            crossorigin="anonymous"></script>
+    <script>
+
+        //태그 선택
+        function test1(){
+            $("span").css("color", "red");
+            $("#res").text('$("span").css("color", "red");');
+        }
+
+        //id 선택
+        function test2(){
+            $("#t1").css("color", "blue");
+            $("#res").text('$("#t1").css("color", "blue");');
+        }
+
+        function test3(){
+            $(".t2").css("color", "hotpink");
+            $("#res").text('$(".t2").css("color", "hotpink");');
+        }
+        //li span(하위 선택자)
+        function test4(){
+            $("li span").css("color","skyblue")
+            $("#res").text('$("li span").css("color","skyblue")');
+        }
+        //li>span(자식 선택자)
+        function test5(){
+            $("li>span").css("color","violet");
+            $("#res").text('$("li>span").css("color","violet");');
+        }
+        //:nth-child : 형제 요소 중 n번째
+        function test6(){
+            $("li:nth-child(odd)").css("background-color","green");
+            $("#res").text('$("li:nth-child(5)").css("background-color","green");');
+        }
+
+        function test7(){
+            $("li:first-child").css("background","gray");
+            $("li:last-child").css("background","lime");
+            $("#res").text('$("li:first-child").css("background","gray");\n"$("li:last-child").css("background","lime");')
+        }
+    </script>
+</head>
+<body>
+    <h1>selector 표현식</h1>
+
+    <div>
+        <ul>
+            <li><span>tag로 선택하기</span></li>
+            <li id="t1">id로 선택하기</li>
+            <li class="t2">class로 선택하기</li>
+            <li><span>parent &nbsp;&nbsp;child</span>로 선택하기</li>
+            <li><b><span>parent &gt; child</span></b>로 선택하기</li>
+            <li>:nth-child로 선택하기</li>
+            <li>:first-child로 선택하기</li>
+            <li>:last-child로 선택하기</li>
+        </ul>
+    </div>
+
+    <div>
+        <button onclick="test1();">태그 선택자(span)</button>
+        <button onclick="test2()">id선택(t1)</button>
+        <button onclick="test3()">class선택(t2)</button>
+        <button onclick="test4()">p c로 선택</button>
+        <button onclick="test5()">p &gt c로 선택</button>
+        <button onclick="test6()">:nth-child로 선택</button>
+        <button onclick="test7()">:first-child, :last-child로 선택하기</button>
+    </div>
+    <hr>
+    <h2>코드내용</h2>
+    <div id="res"></div>
+</body>
+</html>

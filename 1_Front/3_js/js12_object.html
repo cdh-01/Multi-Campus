@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>객체</title>
+    <script>
+        function Test(){
+            //function으로 객체를 생성
+            let name01 = "가나다";
+            this.name02 = "다라마";
+
+            this.getName = ()=>{return name01;}
+        }
+
+        function objTest(){
+            //객체 생성 
+            //new -> new 연산자를 이용(생성자함수를 실행)
+            let obj1 = new Object(); //new연산자를 통해 Object의 생성자로 객체를 만든다.
+            
+            let t = new Test();
+            console.log(t);
+            console.log(t.name02);
+            t.name02 = "바사아";
+            console.log("변경 후 : " + t.name02);
+            console.log(t.getName());
+
+            //객체 생성2
+            //객체 리터럴
+            let obj2 = {};
+            let person = {name:"이창진", 
+                age:'20',   
+                hobby:["영화", "유튜브"],
+                etc:{주소:"경기도 하남시", 전화번호:"1111-1111"},
+                100:200,
+                "like dog": true,
+                func:function(){alert("기능입니다!");}
+            };
+
+            console.log("----------------");
+            //특정 프로퍼티 접근
+            console.log(person.name);
+            console.log(person["age"]);
+
+            let prop = "hobby";
+            console.log(person[prop]);
+
+            console.log(person.abc);    
+
+            person.addr = "하남시"
+            console.log(person.addr);
+
+            delete person.addr;
+            console.log(person);
+
+            //추가로 객체 생성 방법3
+            //클래스를 이용하여 객체 생성
+            let t2 = new Test2("최동혁", "26");
+
+            console.log(t2);
+
+
+            let test1 = new Test3();
+            let test2 = new Test3();
+
+            console.log("----------");
+            test1.name = "mul"
+
+            console.log(test1);
+            console.log(test2);
+
+            //
+            Test4.prototype.tel = "010"; // 객체를 여러개 생성해도 공토값을 들어감
+
+            let test3 = new Test4();
+            let test4 = new Test4();
+
+            test3.name="mul";
+
+            console.log(test3.tel);
+            console.log(test4.tel);
+
+            Test4.prototype.tel = "017";
+
+            console.log(test3.tel);
+            console.log(test4.tel);
+
+        }
+        function Test3(){
+            this.name = "multi";
+            this.addr = "seoul";
+        }
+        function Test4(){
+            this.name = "multi";
+        }
+
+        class Test2{
+            constructor(name, age){
+                this.name = name;
+                this.age = age;
+            }
+        }
+    </script>
+</head>
+<body>
+    객체(object) : 관련있는 데이터와 함수의 집합이다.
+    <br>
+    -함수 : 기능 정의<br>
+    -속성 : 객체 내부의 데이터<br>
+    -this : 객체 내부의 속성, 기능을 정의할 때 사용<br>
+    <button onclick="objTest();">객체</button>
+</body>
+</html>

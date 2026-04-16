@@ -1,0 +1,43 @@
+package com.test01;
+import java.io.*;
+import java.util.*;
+
+public class Variable02 {
+	//main메소드
+	public static void main(String[] args) {
+		//inputTest1() 실행하기
+		
+		//준비 
+		Variable02 test = new Variable02();
+		
+		//실행 
+		test.inputTest1();
+		
+		
+		
+	}
+	//java.io 패키지에서 제공되는 클래스를 활용한 키보드 입력 
+	
+	public void inputTest1() {
+		//BufferedReader 클래스를 이용하여 키보드로 값 입력 받기
+		
+		//현재 위치한 패키지 외에 다른 패키지에 속한 클래스를 사용할 때 
+		//사용하는 클래스의 정확한 위치(패키지등)을 명시하여야 한다.
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		
+		try {
+			String value = br.readLine(); 	//한줄 읽어오기, String타입으로 읽어온다.
+			
+			System.out.println("입력한 값: " + value);
+		}catch(Exception e) {
+			e.printStackTrace();
+		}	
+	}
+	
+	public void inputTest2() {
+		//java.util.Scanner
+
+		Scanner sc = new Scanner(System.in);
+		
+	}
+}

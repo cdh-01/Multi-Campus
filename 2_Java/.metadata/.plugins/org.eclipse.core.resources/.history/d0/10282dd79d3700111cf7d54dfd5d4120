@@ -1,0 +1,11 @@
+package com.test01;
+
+public class Variable05 {
+	//main()
+	public static void main(String[] args) {
+		
+	}
+	//형변환
+	//1. 같은 자료형 끼리만 대입 가능 -> 다른 자료형의 값을 대입하고자 한다면 형변환이 필요하다.
+	//2. 같은 자료형 끼리만 계산 가능 -> 다른 자료형과의 계산을 위해서는 형변환이 필요하다
+}

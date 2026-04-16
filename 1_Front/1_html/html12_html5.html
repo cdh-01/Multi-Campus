@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            border: 1px dashed red;
+            margin: 10px;
+        }
+        #body{  /*id 선택자 : #아이디명 */
+            height: 400px;
+
+        }
+        #content{
+            width: 70%;
+            height: 90%;
+            float: left; /*왼쪽으로 띄우기*/
+        }
+        #aside{
+            width: 20%;
+            height: 90%;
+            float: right; /*오른쪽으로 띄우기*/
+        }
+        #login{
+            height: 30%;
+        }
+    </style>
+</head>
+<body>
+    <div id = "header">
+        <h1>제목</h1>
+        <div>
+        <span><a href="">메뉴1</a></span>
+        <span><a href="">메뉴2</a></span>
+        <span><a href="">메뉴3</a></span>
+        <span><a href="">메뉴4</a></span>
+        <span><a href="">메뉴5</a></span>
+        </div>
+    </div>
+    <div id = "body">
+        <div id="content">
+            <div>컨텐츠1</div>
+            <div>컨텐츠2</div>
+            <div>컨텐츠3</div>
+        </div>
+        <div id="aside">
+        <div id="login">로그인</div>
+        <div id="test">test</div>
+        </div>
+    </div>
+    <div id = "footer">
+        어쩌구 저쩌구 &copy; all rights reserved...
+    </div>
+</body>
+</html>

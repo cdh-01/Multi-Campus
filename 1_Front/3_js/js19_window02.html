@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function test(){
+            let val = document.getElementsByName("test")[0].value;
+            //window.alert(val);
+            window.opener.document.getElementById("t1").innerHTML=val;
+         
+        }
+
+    </script>
+</head>
+<body>
+    <h1>window02.html</h1>
+    <input type="text" name="test">
+    <input type="button" onclick="test();" value="확인">
+    <input type="button" onclick="self.close();" value="창닫기">
+</body>
+</html>

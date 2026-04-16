@@ -1,0 +1,32 @@
+package com.test01;
+
+public class Variable05 {
+	//main()
+	public static void main(String[] args) {
+		//1.준비
+		//클래스명 변수명 = new 클래스명();
+		Variable05 var05 = new Variable05();
+		
+		//2.실행
+		//변수명.메소드명()
+		var05.test01();
+	}
+	//형변환
+	//1. 같은 자료형 끼리만 대입 가능 -> 다른 자료형의 값을 대입하고자 한다면 형변환이 필요하다.
+	//2. 같은 자료형 끼리만 계산 가능 -> 다른 자료형과의 계산을 위해서는 형변환이 필요하다
+	
+	public void test01() {
+		
+		//char->int 자동 형변환
+		int num = 'A';
+		System.out.println("num: " + num);
+		
+		char ch = 97;
+		System.out.print("ch: " + ch);
+		
+		//ch = -10; 에러 발생.
+		
+		char ch2 = (char)num;
+		System.out.println("ch2: " + ch2);
+	}
+}

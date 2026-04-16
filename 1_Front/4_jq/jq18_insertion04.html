@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #menu{
+            background-color: orange;
+            text-align: right;
+        }
+        a{
+            text-decoration: none;
+            font-size: 20px;
+        }
+        #menu div{
+            margin-right: 10px;
+            display: inline-block;
+        }
+        .box{
+            border: 2px solid red;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    <script>
+        $(function(){
+            let $box = $("<div>").addClass("box");
+            //<div class='box'></div>
+            $(".sub_menu:first").wrap($box);
+
+
+            $(".sub_menu").on("click", function(){
+                //box클래스를 가진 div를 벗긴다.
+                $(".sub_menu").each(function(){
+                    if($(this).parent().is(".box")){
+                        $(this).unwrap(".box");
+                    }
+                });
+
+                $(this).wrap($box);
+            });
+
+            $("a").wrapInner("<span>");
+            $("pre").wrapAll("<b>");
+        })
+    </script>
+</head>
+<body>
+    <h1>메뉴</h1>
+    <div id="menu">
+        <div class="sub_menu">
+            <a href="#"><span>아침메뉴</span></a>
+        </div>
+        <div class="sub_menu">
+            <a href="#">점심메뉴</a>
+        </div>
+        <div class="sub_menu">
+            <a href="#">저녁메뉴</a>
+        </div>
+        <div class="sub_menu">
+            <a href="#">야식메뉴</a>
+        </div>        
+    </div>
+
+    <pre>a</pre>
+    <pre>b</pre>
+    <pre>c</pre>
+    <!--  -->
+    <span>d</span>
+    <pre>e</pre>
+</body>
+</html>

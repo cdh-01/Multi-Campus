@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 이미지 관련 태그 -->
+     <!-- 
+        <img> : 이미지를 삽입하는 태그
+        src : 이미지 경로를 지정하는 속성
+     -->
+    <h3> 이미지 태그</h3>
+    <!-- <img src = "D:\work\1_Front\0_sample\img02.png"> -->
+    <!-- alt : 이미지가 로드되지 않을 때 대신 보여줄 텍스트를 지정하는 속성 -->
+    <!-- <img src="./../0_sample/img02.png"> 
+        . : 현재 폴더
+        .. : 상위 폴더 
+    -->
+    <!-- <img src="https://dimg.donga.com/wps/NEWS/IMAGE/2024/03/07/123848601.7.jpg"> -->
+
+    <hr>
+
+    <h3>이미지 크기 조정</h3>
+    <p>고정 크기 단위 : 화면 사이즈가 변경되어도 크기가 변하지 않는다.</p>
+    <img src="./../0_sample/img01.png" width="200px">
+    <img src="./../0_sample/img02.png" height="200px">
+    <img src="./../0_sample/img03.png" width="200px" height="150px">
+
+    <p>상대 크기 단위 : 화면 사이즈 or 기준이 되는 것의 사이즈에 따라 크기가 변한다.</p>
+    <img src="../0_sample/img01.png" width="30%">
+    <img src="../0_sample/img02.png" width="30%">
+    <img src="../0_sample/img03.png" width="30%">
+
+    <h3>이미지에 링크 설정</h3>
+    <a href="http://www.naver.com">
+        <img src="../0_sample/img01.png" width="100px">
+    </a>
+    
+</body>
+</html>

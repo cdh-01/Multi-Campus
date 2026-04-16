@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>function</title>
+    <script>
+        //alert() : 단순 경고나, 코드 디버깅용으로 사용되는 간단 메시지를 출력하는 대화 상자.
+        function alerTest(){
+            window.alert("내용 출력!! window. 생략가능");
+        }
+        //confirm() : 확인/취소 버튼 제공(true/false 반환)
+        function confirmTest(){
+            let con = window.confirm("배경을 pink로 바꿀까요?");
+            console.log(con);
+
+            //제어문의 조건식 if문
+            //if(조건식){조건식이 true면 실행 할 코드 작성}
+            if(con){ 
+                //if의 조건이 true일때 실행 되는 블록
+                //con안에 저장된 값이 true면 실행 할 코드 작성
+                document.body.style.backgroundColor = "pink";
+            }
+        }
+
+        function promptTest(){
+            const txt = window.prompt("번호 입력(1, 2, 3)");
+            console.log(txt);
+
+            //제어문
+            /*
+            switch(값){
+            case 값1: ()안의 값이 값1과 같을 때 실행할 코드 작성; break;
+            case 값2: ()안의 값이 값2과 같을 때 실행할 코드 작성; break;
+            case 값3: ()안의 값이 값3과 같을 때 실행할 코드 작성; break;
+            default: case문에 작성된 값과 일치하는 값이 없을 때 실행할 코드 작성;
+            }
+            */          
+            switch(txt){
+                case "1": alert("1입력"); break; 
+                case "2": alert("2입력"); break;
+                case "3": alert("3입력"); break;
+                default: alert("1, 2, 3 중에 입력해주세요.");
+            }
+        }
+
+    </script>
+</head>
+<body>
+    <!-- 
+    함수(function) 
+    기능으로서 작업을 수행하게끔 만들어진 독립적인 블록.
+    ex) 
+    function 함수이름(매개변수){
+        실행할코드;
+        ...    
+        return ;
+    }
+    fn name1(){}
+    fn name2(매개변수){}    
+    fn name3(){return ;}
+    fn name4(매개변수){return ;}
+    -->
+    <h1>window 객체에서 제공하는 대화형 함수</h1>
+    <p>
+        종류에는 대표적으로 <b>alert(), confirm(), prompt()</b>가 있다.
+    </p>
+    <p>
+        alert() : <button onclick="alerTest();">클릭!</button>
+    </p>
+    <p>
+        confirm() : <button onclick="confirmTest();">클릭!</button>
+    </p>
+    <p>
+        prompt() : <button onclick="promptTest();">클릭!</button>
+    </p>
+</body>
+</html>

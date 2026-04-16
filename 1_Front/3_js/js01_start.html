@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- 3. external -->
+    <script type="text/javascript" src="./js/test.js"></script> 
+</head>
+
+<body>
+    <h1>자바스크립트 사용법</h1>
+    <ol>
+        <li>태그에 직접 간단 소스코드 작성해서 실행되게 하는 방법 : inline</li>
+        <li>script 태그 영역에 작성해서 실행되게 하는 방법 : internal</li>
+        <li>별도의 js파일로 작성해서 가져다 실행하는 방법 : external</li>
+    </ol>
+    <hr>
+    <ol>
+        <!-- 1. inline -->
+         <li onclick="window.alert('inline');">inline 방식</li>
+         <li onclick="a=function(){window.alert('12341234');
+         let no1 = 10;
+         let no2 = 20;
+         window.alert(no1+no2);
+         }();">inline 방식</li>
+         <!-- 2. internal 방식 -->
+        <li onclick="internalTest();">internal 방식</li>
+        <li>internal 방식</li>
+        
+        <script type="text/javascript">
+            //함수 선언, 기능 선언
+            function internalTest(){
+                let doc = document.getElementsByTagName("li")[5];
+                    //문서내에 태그이름이 li인 태그를 찾겠다.
+                console.log(doc);
+                doc.style.color="red";
+            }
+
+            //함수 선언
+            //이름이 internalTest2 인 함수(기능)을 정의하고
+            //내용으로 7번째 li태그의 글자색을 blue로 변경하는 코드를 추가하여 실행! 
+            function internalTest2(){
+                let doc = document.getElementsByTagName("li")[6];
+                doc.style.color="blue";
+            }
+
+            document.getElementsByTagName("li")[6].onclick = internalTest2;
+            //문서내에 태그이름이 li인 태그를 찾겠다.
+            //그중 7번째 태그의 onclick 이벤트가 발생하면 internalTest2 함수를 실행하겠다.
+        </script>
+
+        <li onclick="test();">external 방식</li>
+        
+    </ol>
+</body>
+</html>

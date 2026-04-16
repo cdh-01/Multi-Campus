@@ -1,0 +1,60 @@
+package com.test01;
+
+public class Variable01 {
+	/*
+	 * main method. 프로그램의 진입점, 시작점 
+	 */
+	public static void main(String[] args) {
+		// 타입 변수명 = 값;
+		// 타입: 생성할 변수에 어떠한 종류의 값을 저장할지 타입을 지정 
+		// 변수명: 변수의 이름, 우리가 사용할 변수의 이름을 지정.
+		// 값: 변수에 들어갈 데이터
+		
+		
+	}
+	
+	public void var01() { 
+		//기본 형태의 메소드.
+		//변수의 선언.
+		//타입
+		//숫자형
+		//-정수
+		byte bnum;
+		short snum;
+		int inum;
+		long lnum;
+		//-실수
+		float fnum;
+		double dnum;
+		
+		//문자형 
+		//-문자
+		char ch;
+		//논리형 
+		
+		
+		//문자형(참조형)
+		String str;
+		//논리형
+		boolean isTrue;
+		
+		//---------
+		//변수에 값 대입
+		bnum = 1;
+		snum = 2;
+		inum = 4;
+		lnum = 8L;
+		
+		fnum = 4.0f;
+		dnum = 8.0;
+		
+		ch = 'A';
+		str = "A";
+		
+		isTrue = false;
+		
+		//변수에 저장된 값 출력하기
+		//콘솔에 출력하기 (js -> console.log();)
+		System.out.println();
+	}
+}

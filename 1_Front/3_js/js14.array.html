@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>배열</title>
+    <style>
+        .area{
+            border: 2px solid red;
+            height: 200px;
+            
+        }
+    </style>
+    <script>
+        window.onload=()=>{
+            document.getElementsByTagName("button")[0].onclick = arrTest1;
+            document.getElementsByTagName("button")[1].onclick = arrTest2;
+            document.getElementsByTagName("Button")[2].onclick = arrTest3;
+            document.getElementsByTagName("Button")[3].onclick = arrTest4;
+            document.getElementsByTagName("Button")[4].onclick = arrTest5;
+            document.getElementsByTagName("Button")[5].onclick = arrTest6;
+            document.getElementsByTagName("Button")[6].onclick = arrTest7;
+            document.getElementsByTagName("Button")[7].onclick = arrTest8;
+            document.getElementsByTagName("Button")[8].onclick = arrTest9;
+        }
+        const arrTest9 = ()=>{
+            var arr = ['삼겹살', '목살', '꽃등심', '갈비살', '항정살'];
+            var doc = document.getElementById("area8");
+
+            doc.innerHTML += "arr: " + arr + "<br>";
+            //slice(시작인덱스, 종료인덱스)
+            doc.innerHTML += "slice 실행: " + arr.slice(1, 3) + "<br>";
+            doc.innerHTML += "slice 후 arr: " + arr + "<br>";
+            doc.innerHTML += "slice 실행: " + arr.slice(3) + "<br>";
+            doc.innerHTML += "slice 실행: " + arr.slice() + "<br>";
+
+            //splice(index, 제거수)
+            doc.innerHTML += "splice 실행: " + arr.splice(2, 2, '양갈비') + "<br>";
+            doc.innerHTML += "splice 후 arr: " + arr + "<br>";
+
+            let str = arr.toString();
+            doc.innerHTML += "arr에 toString(): " + str + "<br>";
+        }
+        function arrTest8(){
+            let doc = document.getElementById("area7");
+            let arr = ['야구', '축구', '농구', '배구', '탁구'];
+
+            doc.innerHTML += "arr : " + arr + "<br>";
+            doc.innerHTML += "arr에 shift 후 : " + arr.shift() + "<br>";
+            doc.innerHTML += "shift 후 arr: " + arr + "<br>";
+            console.log(arr);
+
+            doc.innerHTML += "arr에 unshift 후 : " + arr.unshift("당구") + "<br>";
+            doc.innerHTML += "unshift 후 : " + arr + "<br>";
+
+            doc.innerHTML += "arr에 unshift 후 : " + arr.unshift("달리기") + "<br>";
+
+        }
+
+        function arrTest1(){
+            let arr = ['최동혁', 26, true, [1,2,3,4]];
+            document.getElementById("area1").innerHTML = arr;
+            console.log(arr);
+        }
+        const arrTest2 = function(){
+            //배열 선언 
+            var arrObj = new Array();
+            var arrObj01 = [];
+            //console.log(arrObj, arrObj01);
+
+            
+            var arrObj02 = new Array(5); // 배열의 길이 정의
+            //console.log(arrObj02);
+
+            var arrObj03 = new Array(1, 2, 3, 4, 5, 6, 7); // 초기값 정의
+            // = [1, 2, 3, 4, 5, 6, 7];
+            console.log(arrObj03);
+
+            // 배열에 값 대입 
+            arrObj02[0] = "바나나";
+            arrObj02[1] = "딸기";
+            arrObj02[2] = "복숭아";
+            arrObj02[3] = "메론";
+            arrObj02[4] = "키위";
+            console.log(arrObj02);
+            
+            //속성(값)
+            console.log(arrObj02.length); //배열의 길이 
+
+            console.log(arrObj02[6]);
+        }
+        function arrTest3(){
+            //indexOf()
+            var arr = ['사과', '딸기', '바나나', '복숭아', '키위', '망고'];
+
+            document.getElementById("area2").innerHTML += "복숭아가 있는 인덱스: " + arr.indexOf("복숭아");
+            document.getElementById("area2").innerHTML += "<br>참외가 있는 인덱스: " + arr.indexOf("참외");
+        }
+        function arrTest4(){
+            //concat()
+            let arr1 = ['사과', '딸기', '바나나'];
+            let arr2 = ['복숭아', '키위', '망고', '파인애플', '체리'];
+            let arr3 = arr1.concat(arr2);
+
+            let doc = document.getElementById("area3");
+
+            doc.innerHTML += "arr1: " + arr1 + "<br>";
+            doc.innerHTML += "arr2: " + arr2 + "<br>";
+            doc.innerHTML += "arr1을 기준으로 concat: " + arr3 + "<br>";
+            doc.innerHTML += "arr2을 기준으로 concat: " + arr2.concat(arr1) + "<br>";
+
+            let arr4 = ["수박", "멜론"];
+            console.log(arr1.concat(arr4, arr2));
+
+        }
+
+        function arrTest5(){
+            //join()
+            let arr = ['모니터', '키보드', '마우스', '커피', '마이크', '안경', '핸드크림', '충전기'];
+            let arrJoin = arr.join();
+
+            let doc = document.getElementById("area4");
+
+            doc.innerHTML += "arr: " + arr + "<br>";
+            doc.innerHTML += "arr의 타입 " + typeof(arr) + "<br>";
+            doc.innerHTML += "arrJoin: " + arrJoin + "<br>";
+            doc.innerHTML += "arrJoin의 타입: " + typeof(arrJoin) + "<br>";
+
+            //join은 배열의 각 요소들을 지정한 문자로 연결하여 
+            //하나의 문자열로 반환하는 함수 
+            arrJoin = arr.join("*");
+            doc.innerHTML += "arrJoin('*'): " + arrJoin + "<br>";
+
+        }
+
+        function arrTest6(){
+            //sort()
+            let arr = [10, 540, 35, 450, 123, 890];
+
+            let doc = document.getElementById("area5");
+            doc.innerHTML += "arr: " + arr + "<br>";
+            //오름차순 정렬(유니코드기준으로 오름차순 정렬, 문자열 기준으로 정렬)
+            doc.innerHTML += "arr.srt(): " + arr.sort() + "<br>";
+
+            doc.innerHTML += "arr.sort(compare1): " + arr.sort(compare1) + "<br>";
+            doc.innerHTML += "정렬 후 arr : " + arr + "<br>";
+
+            //내림차순
+            //1.오름차순 정렬 후 reverse() 
+            //doc.innerHTML += "reverse(): " + arr.reverse() + "<br>";
+            //doc.innerHTML += "reverse 후 arr: " + arr + "<br>";
+
+            //2.내림차순 정렬기준이 정의된 함수 추가
+            doc.innerHTML += "arr.sort(compare2): " + arr.sort(compare2) + "<br>";
+        }
+
+        function compare1(no1, no2){
+            //오름차순 정렬
+            return (no1-no2);
+            //음수 리턴: 제자리
+            //양수 리턴: 위치 변경
+        }
+        function compare2(no1, no2){
+            //내림차순 정렬
+            return -(no1-no2);
+        }
+
+        function arrTest7(){
+            //push(), pop()
+
+            let arr = ['서초동', '방배동', '역삼동', '대치동', '삼성동'];
+
+            let doc = document.getElementById("area6");
+
+            doc.innerHTML += "arr의 기본: " + arr + "<br>";
+
+            arr.push('하남시');
+            doc.innerHTML += "arr의 기본: " + arr + "<br>";
+            console.log(arr);
+
+            arr.push('양재동')
+            doc.innerHTML += "arr의 기본: " + arr + "<br>";
+            //console.log(arr);
+
+            arr.pop();
+            doc.innerHTML += "arr의 기본: " + arr + "<br>";
+            console.log(arr);
+
+            let tmp = arr.pop();
+            doc.innerHTML += "arr에 pop " + arr + "<br>";
+            doc.innerHTML += "arr에 pop을 진행 후 tmp: " + tmp + "<br>";
+        }
+    </script>
+</head>
+<body>
+    <h1>Array(배열)</h1>
+    <p>배열이란 모든 자료형의 데이터를 저장할 수 있는 변수의 묶음.<br>
+        자바에서 컬렉션의 List와 흡사하다.    </p>
+    <div id="area1" class="area"></div>
+    <button>확인</button>
+
+    <h3>배열의 선언</h3>
+    <p>new를 이용한 배열 선언, 리터럴로 선언</p>
+    <button>확인</button>
+
+    <h3>Array객체의 메소드</h3>
+    <h4>indexOf() : 배열에서 요소가 위치한 인덱스 리턴</h4>
+    <div id="area2" class="area"></div>
+    <button>확인</button>
+
+    <h4>concat() : 두 개 이상의 배열을 결합</h4>
+    <div id="area3" class="area"></div>
+    <button>확인</button>
+
+    <h4>join() : 배열을 문자열로 반환</h4>
+    <div id="area4" class="area"></div>
+    <button>확인</button>
+
+    <h4>sort() : 배열을 정렬</h4>
+    <div id="area5" class="area"></div>
+    <button>확인</button>
+
+    <h4>push() : 배열의 맨 뒤에 요소 추가, pop() : 배열의 맨 뒤에 요소 제거</h4>
+    <div id="area6" class="area"></div>
+    <button>확인</button>
+
+    <h4>shift(): 배열의 맨 앞에 요소 제거, unshift(): 배열의 맨 앞에 요소 추가</h4>
+    <div id="area7" class="area"></div>
+    <button>확인</button>
+
+    <h4>slice(): 배열의 요소 선택 잘라내기, splice() : 배열의 index위치의 요소 제거 및 추가</h4>
+    <div id="area8" class="area"></div>
+    <button>확인</button>
+
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

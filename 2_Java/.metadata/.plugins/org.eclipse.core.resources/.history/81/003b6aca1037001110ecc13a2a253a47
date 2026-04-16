@@ -1,0 +1,20 @@
+package com.test01;
+
+public class Variable04 {
+	//main
+	public static void main(String[] args) {
+		//Variable01 클래스에 작성해둔 var02메소드 시행 
+		
+		//1. 준비
+		Variable01 v1 = new Variable01();
+		//2. 실행
+		v1.var02();
+		
+	}
+	
+	public void test() {
+		//오버플로우 
+		//byte bnum = 128;
+		//에러, 범위를 벗어난 값을 저장하려면 에러 발생 
+	}
+}

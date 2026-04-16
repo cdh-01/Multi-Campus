@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img, #imgView{
+            width: 300px;
+            height: 300px;
+        }
+    </style>
+    <script>
+        function createImg(){
+            //1. 보여줄 이미지 확인(어떤 라디오버튼을 선택했는지 확인)
+            let radios = document.getElementsByName("rdoBtn");
+            let radioVal = "";
+            for(let i=0; i<radios.length; i++){
+                if(radios[i].checked){
+                    radioVal = "./0_sample/" + radios[i].value;
+                }
+            }
+            console.log(radioVal);
+
+            //2. img엘리먼트 생성
+            let img = document.createElement("img");
+            img.setAttribute("src", radioVal);
+
+            //3. 화면에 추가
+            let div = document.getElementById("imgView");
+            let chd = document.querySelector("#imgView > img");
+
+            div.replaceChild(img, chd);
+        }
+        function deleteImg(){
+            let radios = document.getElementsByName("rdoBtn");
+            let radioVal = "";
+            for(let i=0; i<radios.length; i++){
+                if(radios[i].checked){
+                    radios[i].checked = false;
+                }
+            } 
+            //document.querySelector("#imgView>img").setAttribute("src","");           
+            //document.querySelector("#imgView>img").src="";
+
+            let img = document.createElement("img");
+            let div = document.getElementById("imgView");
+            let chd = document.querySelector("#imgView > img");
+
+            div.replaceChild(img, chd);
+        }
+    </script>
+</head>
+<body>
+    <input type="radio" name="rdoBtn" value="img01.png">그림1<br>
+    <input type="radio" name="rdoBtn" value="img02.png">그림2<br>
+    <input type="radio" name="rdoBtn" value="img03.png">그림3<br>
+    <button onclick="createImg();">이미지 생성하기</button>
+    <button onclick="deleteImg();">이미지 삭제하기</button>
+    <!-- 화면에 보여지는 img를 보이지 않게 처리하기 -->
+    <hr>
+    <div id="imgView"><img src=""></div>
+</body>
+</html>

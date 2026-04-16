@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #gallery{
+            width: 200px;
+            vertical-align: middle; /* 수직 정렬 */
+        }
+        h1{
+            display: inline-block;
+        }
+        a{
+            cursor: pointer;
+            
+        }
+    </style>
+    <script>
+
+        let num = 1; //현재 화면에 보이는 이미지의 숫자.
+
+        function next(){
+            num = num + 1; //num의 값을 1 증가
+            if(num > 3){
+                num = 1; //num의 값을 1로 초기화
+            }
+            document.getElementById("gallery").src = "./0_sample/img0"+num+".png"
+
+            return false; // a태그의 기본 동작 막기!
+        }
+
+        function prev(){
+            num = num - 1; //num의 값을 1 감소
+            if(num < 1){
+                num = 3; //num의 값을 3로 초기화
+            }
+
+            document.getElementById("gallery").src = "./0_sample/img0"+num+".png"
+        }
+    </script>
+</head>
+<body>
+    <div id="galleryWrap">
+        <h1><a onclick="prev();"> &lt; </a></h1>
+        <img src="./0_sample/img01.png" id="gallery">
+        <h1><a onclick="return next();" href="https://www.naver.com"> &gt; </a></h1>
+    </div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    <script>
+        function test1(){
+            //동기
+            //순차적으로
+            //console.log("실행1");
+            //console.log("실행2");
+            //console.log("실행3");
+
+            //비동기
+            console.log("실행 1");
+            //일정 시간 지나면 fn실행
+            setTimeout(()=>{console.log("실행 2");},3000);
+            console.log("실행 3");
+
+            sum(22, 33, (val)=>{console.log("sum: " + val);});
+            console.log("sum 실행 완료!");
+        }
+        function sum(no1, no2, call){
+            setTimeout(()=>{            
+                let sum = no1+no2;
+                call(sum);
+        },2000)
+        }
+    </script>
+</head>
+<body>
+    <h1>동기/비동기</h1>
+    <p>동기: 순서대로 하나씩 실행되어 처리되는 방식.</p>
+    <!-- 
+        test1();
+        test2();
+        test3();
+        ==> 1실행 -> 1종료 -> 2실행 -> 2종료 -> 3... 
+    -->
+    <p>비동기: 순서대로 처리하지 않은 방식.</p>
+    <!-- 
+        test1();
+        test2();
+        test3();
+        ==> 1실행 -> 2실행 -> 2종료 -> 1종료 -> 3실행 ->...
+    -->
+        <button onclick="test1();">동기/비동기</button>
+        <button onclick="test2();">Promise</button>
+        
+        <script>
+            function test2(){
+                //Promise : 비동기 작업을 처리하도록 도와주는 js객체
+                //promise 관리하는 비동기작의 상태
+                //      -대기(pending)
+                //      -성공(fullfilled)
+                //      -실패(rejected)
+                const promise = new Promise((resolve, reject)=>{
+                    setTimeout(()=>{
+                        const no = 10;
+                        if(typeof no == "number"){
+                            resolve(no+10);
+                        }else{
+                            reject("num이 숫자가 아닙니다.");
+                        }
+                    }, 2000);
+                });
+
+                //성공->then()
+                promise.then((value)=>{
+                    console.log("then");
+                    console.log(value);
+                });
+                //실패->catch()
+                promise.catch((error)=>{
+                    console.log("catch");
+                    console.log(error);
+                });
+            }
+        </script>
+
+        <button onclick="test3();">async/await</button>
+        <script>
+            //async => 함수 선언시 앞에 붙이는 키워드. 비동기 함수로 만들어 주는 키워드.
+            //await => async 함수 내부에서만 사용. 비동기함수가 다 처리되기를 기다리는 역할
+            function test3(){
+                function getDate(){
+                    return {name:"lee", id:"lcj"};
+                }
+                console.log(getDate());
+
+                async function data2() {
+                    return new Promise((resolve)=>{
+                        setTimeout(()=>{resolve({name:"lee", id:"lcj"})}, 1000);
+                    });
+                }
+                //console.log(data2());
+                //data2().then((result)=>{
+                //    console.log(result);
+                //});
+
+                async function prn(){
+                    console.log("prn실행")
+                    let res = await data2();
+                            //결과를 받아 저장을 한 다음 
+                    console.log(res);
+                            //콘솔에 출력
+                }
+                prn();
+                console.log("prn() 호출 후 출력!!");
+                            //await 기다리는 동안 실행이 된다.
+            }
+        </script>
+        <button onclick="test4();">async/await2</button>
+        <script>
+            function test4(){
+                function sum(a, b){
+                    return new Promise((resolve)=>{
+                        setTimeout(()=>{resolve(a+b)},2000);
+                    });
+                }
+
+                async function run(){
+                    console.log("start");
+                    const res = await sum(10, 30);
+                    console.log(res);
+                    console.log("end");
+                }
+
+                console.log("---before run()---");
+                run();
+                console.log("---after run()---");
+            }
+        </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img{
+            width: 200px;
+            height: 200px;
+        }
+
+        @media screen and (max-width: 768px) {
+            img{
+                width: 400px;
+                height: 400px;
+            }
+        }
+        @media screen and (min-width: 1024px) {
+            img{
+                width: 600px;
+                height: 600px;
+                opacity: 0.5; /*투명도*/
+            }
+        }
+
+    </style>
+    <link rel="stylesheet" href="./resource/css02.css" media="screen and (max-width: 840px)">
+</head>
+<body>
+    <!-- 미디어 쿼리 
+        미디어 타입 + 조건에 물음(쿼리) 으로 구성.
+        @media 미디어타입 and (조건에 대한 물음) { 조건이 만족할때 적용할 스타일;}
+
+        @media screen and (max-width: 800px) {
+            화면의 너비가 800px 이하일때 적용될 스타일;
+        }
+    -->
+
+    <img src="../0_sample/img02.png">
+
+    <hr>
+    <div id="sid03">
+        media query
+    </div>
+</body>
+</html>

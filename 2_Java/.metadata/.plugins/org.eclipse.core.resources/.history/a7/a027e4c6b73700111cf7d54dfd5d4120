@@ -1,0 +1,7 @@
+package corn.test02;
+
+public class MethodTest03 {
+	public static void main(String[] args) {
+		MethodTest01 mt01 = new MethodTest01();
+	}
+}

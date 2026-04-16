@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #colorbox{
+            width: 320px;
+            height: 320px;
+            position: relative;
+        }
+        #red, #yellow, #blue, #black{
+            width: 150px;
+            height: 150px;
+            border: 1px solid black;
+            position: absolute;
+        }
+        #yellow{left: 160px;}
+        #blue{top:160px;}
+        #black{left: 160px; top:160px;}
+    </style>
+    <script>
+        function allsel(check){
+            console.log(check);
+
+            let chks = document.getElementsByName('chk');
+
+            for(let i=0; i<chks.length; i++){
+                chks[i].checked = check;
+            }
+        }
+        function allCheck(){
+            //컬러체크박스가 다 선택이 되었는지 확인
+            let chks = document.getElementsByName("chk");
+            let count = checkedCount(chks);
+
+            if(count == chks.length){
+                document.getElementsByName("all")[0].checked = true;
+            }
+            else{
+                document.getElementsByName("all")[0].checked = false;
+            }
+        }
+        function checkedCount(chks){
+            //매개변수로 넘겨 받은 데이터 중에 체크된 체크박스가 몇개인지 확인하는 함수
+            let cnt = 0;
+            for(let i=0; i<chks.length; i++){
+                if(chks[i].checked){
+                    cnt++;
+                }
+            }
+            return cnt;
+        }
+        function sel(){
+            let chks = document.getElementsByName("chk");
+            for(let i=0; i<chks.length; i++){
+                if(chks[i].checked){
+                    document.getElementById(chks[i].value).style.backgroundColor = chks[i].value;
+                }
+                else{
+                    document.getElementById(chks[i].value).style.backgroundColor = "white";
+                }
+            }
+        }
+        function clearDiv(){
+            //선택된 checkbox들은 선택 해제
+            document.getElementsByName("all")[0].checked = false;
+            /*let chks = document.getElementsByName("input");
+            for(let i=0; i<chks.length; i++){
+                    chks[i].checked = false;
+            }*/
+            allsel(false);
+            //2. div태그들을 선택
+            let colorboxs = document.querySelectorAll("#colorbox > div");
+            //3. 선택된 div태그들의 배경색을 white로 변경 
+            for(let i=0; i<colorboxs.length; i++){
+                colorboxs[i].style.backgroundColor = "white";
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="colorbox">
+        <div id="red">red</div>
+        <div id="yellow">yellow</div>
+        <div id="blue">blue</div>
+        <div id="black">black</div>
+    </div>
+
+    <div id="base">
+        <form>
+            <input type="checkbox" name="all" onclick="allsel(this.checked);">전체 선택 <br>
+
+            <input type="checkbox" name="chk" value="red" onclick="allCheck();">빨강<br>
+            <input type="checkbox" name="chk" value="yellow" onclick="allCheck();">노랑<br>
+            <input type="checkbox" name="chk" value="blue" onclick="allCheck();">파랑<br>
+            <input type="checkbox" name="chk" value="black" onclick="allCheck();">검정<br>
+            <input type="button" value="선택" onclick="sel();">
+            <input type="button" value="초기화" onclick="clearDiv();">
+        </form>
+    </div>
+    <hr>
+    <button id="btn">확인</button>
+    <button id="btn2">확인2</button>
+    <script>
+        document.getElementById("btn").addEventListener("click", function(){
+            //이벤트가 발생된 태그
+            console.log(this);
+        });
+        document.getElementById("btn2").addEventListener("click", (event)=>{
+            //window객체
+            //console.log(this);
+            console.log(event.target);  //실제로 클릭한 것
+            event.target.style.backgroundColor = "yellow";
+        });
+        
+
+    </script>
+</body>
+</html>

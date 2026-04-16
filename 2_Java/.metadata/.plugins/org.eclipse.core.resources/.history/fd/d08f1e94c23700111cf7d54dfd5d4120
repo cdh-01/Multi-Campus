@@ -1,0 +1,17 @@
+package com.test01;
+
+import java.util.Scanner;
+
+public class Operator01 {
+	public static void main(String[] args) {
+		//!논리값 : 논리값을 반대로 바꾸는 연산자
+		//!true => false, !false => true
+		
+		System.out.println("true의 부정: " + !true);
+		System.out.println("false의 부정: " + !false);
+		
+		//키보드로 정수 하나를 입력 받아 짝수인지 확인 
+		
+		Scanner sc = new Scanner(System.in);
+	}
+}

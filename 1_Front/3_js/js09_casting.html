@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>형변환</title>
+    <script>
+        window.onload = () =>{
+            document.getElementsByTagName("h3")[0].addEventListener("click", function(){
+                //자동형변환
+                //문자열과 숫자의 '+' 연산
+                //console.log("안녕하세요 : " + num);
+                //문자열 + 숫자 = 문자열
+                //문자열 + 숫자 + 숫자 = 문자열("문자열숫자숫자")
+                //숫자 + 숫자 + 문자열 = 문자열("숫자의합문자열")
+                let val = 7 + 7;
+                console.log("val: " + val);
+                val = 7 + "7";
+                console.log("val: " + val, typeof(val));
+                val = 7 + 7 + "7";
+                console.log("val: " + val, typeof(val));
+                
+                //강제형변환
+                let str = "10";
+                console.log(str+10);
+
+                str = Number(str);
+                console.log(str + 10);
+
+                //str = parseInt("20");
+                //str = parseFloat("20.2")
+                str = +"50";    // Number타입 변경 
+                console.log(str + 10);
+
+                let num = 20;
+                console.log(String(num));
+                console.log(num+"");
+            });
+        }
+    </script>
+</head>
+<body>
+    <h2>형변환casting</h2>
+    <h3>자동 형변환 and 강제 형변환</h3>
+</body>
+</html>

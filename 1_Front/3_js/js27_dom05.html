@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        let cnt = 0;
+        function addAppend(){
+            //엘리먼트 생성 
+            let p = document.createElement("p");
+            //<p></p>
+            //p.innerText = "appendChild() : p태그";
+            p.textContent = "appendChild() : p태그를 자식태그들 중 마지막에 붙여넣는다!" + (++cnt);
+            console.log(p);
+
+            //태그 추가.
+            document.getElementById("addele").appendChild(p);
+        }
+
+        function addBefore(){
+            //엘리먼트 생성
+            let p = document.createElement("p");
+            //텍스트 추가 
+            p.textContent = "엘리먼트 앞에 붙여 넣는다!" + cnt++;
+
+            //태그추가
+            let fieldset = document.getElementById("addele");
+            let div = document.querySelector("#addele > div");
+
+            fieldset.insertBefore(p, div);
+        }
+
+        function moveEle(){
+            let ele = document.querySelector("#addele").children[1];
+            console.log(ele);
+
+            document.body.appendChild(ele);
+        }
+
+        function addTest(){
+            let div = document.createElement("div");
+            div.textContent = "dom test";
+
+            
+            document.getElementById("test01").appendChild(div);
+            
+        }
+
+        function moveTest(){
+            let test01chi = document.querySelector("#test01").children[0];
+            //console.log(test01chi.parentElement);
+            document.querySelector("#test02").appendChild(test01chi);
+        }
+        function appendPrepend(){
+            let fieldset = document.getElementById("addele");
+
+            let p = document.createElement("p");
+            p.textContent = "append()";
+
+            //1.
+            //fieldset.append(p);   //엘리먼트 마지막에 추가
+            //fieldset.append(p,"동시에 추가");
+
+            //2.
+            //p.textContent = "prepend()";
+            //fieldset.prepend(p);    //엘리먼트 앞에 추가
+
+            //3.
+            //p.textContent = "before()";
+            //fieldset.before(p); //fieldset 앞에 추가 
+
+            //4.
+            //p.textContent = "after()";
+            //fieldset.after(p);        //fieldset뒤에 추가 
+
+            //5. 
+            //fieldset.remove();    //fieldset제거 
+        }
+    </script>
+</head>
+<body>
+    <h1>태그 추가</h1>
+    <button onclick="addAppend();">appendChild</button>
+    <button onclick="addBefore();">insertBefore</button>
+    <button onclick="moveEle();">Move ele</button>
+    <button onclick="appendPrepend();">추가</button>
+
+    <fieldset id = "addele">
+        <legend>부모태그</legend>
+        <div>div태그</div>
+    </fieldset>
+
+    <h3>1: test01태그에 "dom test" 라는 내용을 가진 div태그를 추가.
+        <button onclick="addTest();">클릭!</button>
+    </h3>
+    <h3>2: test01태그에 추가된 태그들을 test02로 이동시켜보자.
+        <button onclick="moveTest();">클릭!</button>
+    </h3>
+
+    *test01
+    <div id="test01"></div>
+    *test02
+    <div id="test02"></div>
+</body> 
+</html>

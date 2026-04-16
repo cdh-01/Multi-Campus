@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function test01(){
+            let food = document.getElementsByName("food")[0];
+
+            let idx = food.selectedIndex;
+            console.log(idx);
+            
+            let foodVal = food.options[idx].value;
+            console.log(foodVal);
+            alert(foodVal+ " 저녁메뉴");
+        }
+        window.onload=function(){
+            document.getElementsByTagName("button")[0].addEventListener("click", ()=>{
+                let food = document.getElementsByName("food")[1];
+                
+                let str = "";
+                for(let i=0; i<food.options.length; i++){
+                    if(food.options[i].selected){
+                        str += food.options[i].value+ " ";
+                    }
+                }
+                alert("저녁 메뉴: " + str);
+            })
+        }
+    </script>
+</head>
+<body>
+    <h1>저녁 메뉴</h1>
+    <form>
+        <select name="food" onchange="test01();">
+            <option>--선택--</option>
+            <option value="스파게티">스파게티</option>
+            <option value="샐러드">샐러드</option>
+            <option value="햄버거">햄버거</option>
+            <option value="샌드위치">샌드위치</option>
+            <option value="제육볶음">제육볶음</option>
+        </select>
+        <br>
+        <hr>
+        <br>
+        <select name="food" multiple="multiple" size="6">
+            <option>--선택--</option>
+            <option value="스파게티">스파게티</option>
+            <option value="샐러드">샐러드</option>
+            <option value="햄버거">햄버거</option>
+            <option value="샌드위치">샌드위치</option>
+            <option value="제육볶음">제육볶음</option>
+        </select>
+        <button>선택</button>
+    </form>
+</body>
+</html>

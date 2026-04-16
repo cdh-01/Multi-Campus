@@ -1,0 +1,19 @@
+package com.test01;
+
+public class Operator02 {
+	public static void main(String[] args) {
+		//++ : 1증가 
+		//-- : 1감소
+	}
+	
+	public static void test1() {
+		
+		int age = 20;
+		
+		System.out.println("age: " + age);
+		
+		//for(;;++)
+		++age;
+		System.out.println("++age: " + age);
+	}
+}

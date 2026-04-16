@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style type="text/css">
+        .html5{
+            border: 1px dashed red;
+            margin: 10px;
+        }
+        section{
+            height: 400px;
+        }
+        #left{
+            width: 45%;
+            height: 90%;
+            float: left; /*왼쪽으로 띄우기*/
+        }
+        #right{
+            width: 45%;
+            height: 90%;
+            float: right; /*오른쪽으로 띄우기*/
+        }        
+    </style>
+</head>
+<body>
+    <!-- 화면구조 
+
+    시멘틱 태그 : 의미를 가지는 태그
+    header : 제목, 로고, 아이콘 ...
+    nav : 검색, 메뉴...
+    section : 콘텐츠를 주제별로 묶고 싶을 경우
+    article : 독립적으로 사용할 수 있는 컨텐츠 정의
+    aside : 광고, 메인컨텐츠와 관련 없는 내용 
+    -->
+    <header class="html5">
+        <h1>제 목</h1>
+        <nav class="html5">
+            <span><a href="">메뉴1</a></span>
+            <span><a href="">메뉴2</a></span>
+            <span><a href="">메뉴3</a></span>   
+            <span><a href="">메뉴4</a></span>   
+            <span><a href="">메뉴5</a></span>   
+        </nav>
+    </header>
+    <section class="html5">
+        <article class="html5" id="left">왼쪽 컨텐츠</article>
+        <article class="html5" id="right">오른쪽 컨텐츠</article>
+    </section>
+    <footer class="html5">
+        어쩌구 저쩌구~
+    </footer>
+</body>
+</html>

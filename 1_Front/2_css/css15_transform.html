@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>transform</title>
+    <style>
+        .trans{
+            width: 200px;
+            height: 200px;
+            background-color: red;
+            color: white;
+            font-size: 30px;
+        }
+        #tlate{
+            transform: translate(50px, -50px);
+        }
+        #trotate{
+            transform: rotate(30deg);
+        }
+        #tscale{
+            transform: scale(0.5, 1.3);
+        }
+        #tskew{
+            transform: skew(20deg, 10deg);
+        }
+
+        /* transition : 속성 변경시 속도를 조절 */
+        #tran:hover{
+            width: 800px;
+            background-color: blue;
+            transform: translate(200px, 0px);
+        }
+        #tran{
+            transition: width 0.5s, background 1.5s linear, transform 1.5s linear;
+        } /* liner : 일정한 속도로 변함 */
+
+        li{
+            width: 400px;
+            background-color: pink;
+            margin-bottom: 10px;
+            padding-left: 50px;
+            font-size: 30pt;
+            font-weight: bold;
+            list-style-type: none;
+            cursor: pointer;
+            transition: all 1s linear;
+        }
+        li:hover{
+            width: 600px;
+            color: blue;
+            letter-spacing: 10px;
+        }
+        /* li태그에서 변경 되는 속성의 속도를 조절. 1초동안 일정한 속도로 바뀌게끔 코드 작성 */
+        li{
+
+        }
+    </style>
+</head>
+<body>
+    <h2>transform - translate</h2>
+    <div id="tlate" class="trans">translate : 위치 이동</div>
+
+    <h2>transform - rotate</h2>
+    <div id="trotate" class="trans">rotate : 회전</div>
+
+    <h2>transform - scale</h2>
+    <div id="tscale" class="trans">scale : 크기</div>
+
+    <h2>transform - skew</h2>
+    <div id="tskew" class="trans">skew : 변형</div>
+
+    <h2>transition 속성전환</h2>
+    <div id="tran" class="trans">transition</div>
+
+    <hr>
+    <h2>Menu</h2>
+    <ul>
+        <li>COMPANY</li>
+        <li>PRODUCT</li>
+        <li>SERVICE</li>
+        <li>CUSTOMER SUPPORT</li>
+        <li>COMMUNITY</li>
+    </ul>
+    <br><br><br><br><br><br><br><br><br>
+</body>
+</html>
